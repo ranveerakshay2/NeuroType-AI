@@ -3,7 +3,7 @@
 
 ---
 
-## 🧠 What This Is
+##  What This Is
 
 NeuroType AI is **not** a typing app.
 
@@ -19,7 +19,7 @@ It is a **system-level AI product** — a real-time inference engine that models
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```
 Client (keystroke stream)
@@ -59,7 +59,7 @@ Client (keystroke stream)
 
 ---
 
-## 🧠 Cognitive Model Explanation
+##  Cognitive Model Explanation
 
 The **Cognitive Typing Brain Model** (`services/ml_model.py`) uses a sigmoid activation function to map raw behavioral features to normalized cognitive predictions.
 
@@ -124,7 +124,7 @@ Zero variance = perfectly consistent = score of 100. Wider spread → lower scor
 
 ---
 
-## 🔄 Online Learning Layer (v1.1.0)
+##  Online Learning Layer (v1.1.0)
 
 After every completed session, the model updates its weights using **online stochastic gradient descent** on the error-probability sub-model:
 
@@ -141,7 +141,7 @@ Triggered automatically at the end of every `POST /typing/session`.
 
 ---
 
-## 🎯 How AI Adapts Difficulty
+##  How AI Adapts Difficulty
 
 The **Adaptive Difficulty Engine** (`services/adaptive_engine.py`) uses a priority-ordered threshold decision tree on the model's predictions:
 
@@ -167,7 +167,7 @@ Thresholds are fully configurable via environment variables.
 
 ---
 
-## 📈 Trend Analysis (v1.1.0)
+##  Trend Analysis (v1.1.0)
 
 `analytics_service.compute_trend(user_id)` analyses WPM slope across the last 10 sessions using **ordinary least-squares regression** (no NumPy — pure stdlib):
 
@@ -183,7 +183,7 @@ Returned in every `GET /typing/analytics` response.
 
 ---
 
-## 🎯 Weak Pattern Detection (v1.1.0)
+##  Weak Pattern Detection (v1.1.0)
 
 `analytics_service.detect_weak_patterns(session_id)` identifies the **top 3 character bigrams** where the user's errors cluster:
 
@@ -197,7 +197,7 @@ Returned in every `POST /ai/adapt` response for personalised drill targeting.
 
 ---
 
-## ⚡ Real-time Stream Inference (v1.1.0)
+##  Real-time Stream Inference (v1.1.0)
 
 `POST /ai/stream-predict` accepts raw keystrokes directly in the request body — **no session storage round-trip**:
 
@@ -209,7 +209,7 @@ Results are cached with a 30-second TTL to prevent redundant recomputes on repea
 
 ---
 
-## 📡 API Endpoints
+##  API Endpoints
 
 ### Auth
 
@@ -238,7 +238,7 @@ Full interactive docs available at **`/docs`** (Swagger UI) and **`/redoc`** aft
 
 ---
 
-## 📦 Sample Test Data
+##  Sample Test Data
 
 ### Step 1 — Register
 
@@ -339,7 +339,7 @@ curl "http://localhost:8000/typing/analytics?user_id=alice"
 
 ---
 
-## 🚀 How to Run
+##  How to Run
 
 ### 1. Install dependencies
 
@@ -372,7 +372,7 @@ uvicorn app:app --reload
 
 ---
 
-## 📁 File Structure
+##  File Structure
 
 ```
 NeuroType AI/          (17 files — well under 20)
@@ -410,7 +410,7 @@ NeuroType AI/          (17 files — well under 20)
 
 ---
 
-## ⚙️ Technology Stack
+##  Technology Stack
 
 | Layer          | Technology                          |
 |----------------|-------------------------------------|
